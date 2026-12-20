@@ -1,270 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ДЕРЖЛОТО — Державна лотерея ПНР</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДЕРЖЛОТО</title>
 <style>
-:root{--gold:#e4c477;--gold2:#9b7332;--bg:#090909;--panel:#171510;--muted:#a99468}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#211a0d 0,#0b0a08 48%,#070707 100%);color:#f0dfb3;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-header{text-align:center;padding:30px 14px 25px;border-bottom:1px solid #665027;background:linear-gradient(180deg,#211a0eaa,transparent)}
-.logo{font-size:clamp(29px,7vw,43px);font-weight:900;letter-spacing:.22em;color:#f1d48d;text-shadow:0 0 24px #a67b32}
-.subtitle{font-size:10px;letter-spacing:.32em;color:#a88c55;margin-top:10px}
-main{width:min(920px,100%);margin:25px auto;padding:0 14px 20px}
-.panel{background:linear-gradient(145deg,#1d1a13,#100f0c);border:1px solid #71582d;border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 14px 35px #0008}
-.heading{text-align:center;font-size:15px;letter-spacing:.22em;color:var(--gold);margin:0 0 17px}
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.stage{min-height:92px;padding:12px 7px;text-align:center;border:1px solid #514126;border-radius:9px;background:#11100d;color:#b9a77e;font-size:12px;line-height:1.7}
-.stage strong{display:block;color:#e6cc91;letter-spacing:.1em;margin-bottom:4px}
-.stage.active{background:linear-gradient(145deg,#80602c,#4a3518);border-color:#e1c174;color:#fff}
-.stage.done{border-color:#b9974d;background:#201b10;color:#f1d48d}
-#status{text-align:center;color:var(--muted);font-size:13px;margin:15px 0 0}
-#game{display:block;width:100%;height:410px;background:radial-gradient(ellipse at center,#282116,#100e0b 75%);border:1px solid #94743b;border-radius:11px}
-#amounts{text-align:center;color:#e8c77b;font-weight:bold;line-height:1.8;min-height:24px;margin:14px 0}
-.actions{text-align:center}
-button{border:1px solid #e4c477;background:linear-gradient(135deg,#f0d58f,#a87b32);color:#171006;font-weight:800;letter-spacing:.08em;padding:13px 20px;border-radius:7px;margin:5px;cursor:pointer}
-button:hover{filter:brightness(1.1)}button:disabled{opacity:.35;cursor:not-allowed}
-.secondary{background:#17140e;color:#e4c477;border-color:#806333}
-#message{text-align:center;line-height:1.7;min-height:52px;margin-top:14px;color:#e8d5a5}
-input{display:block;width:100%;padding:14px;margin:12px 0;background:#090909;color:#f3d991;border:1px solid #80652d;border-radius:7px;font-size:16px}
-.admin,.login{display:none}
-.admin-note{text-align:center;color:#b9a77e;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#766440;font-size:10px;letter-spacing:.16em;padding:8px 12px 28px}
-@media(max-width:560px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}#game{height:350px}.panel{padding:15px}.subtitle{letter-spacing:.2em}}
+*{box-sizing:border-box}body{margin:0;background:#0b0a08;color:#ead39a;font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 12px;border-bottom:1px solid #80632e;background:linear-gradient(#261d0d,#0b0a08)}
+h1{margin:0;font-size:36px;letter-spacing:7px;color:#f1d58d}header p{font-size:10px;letter-spacing:3px;color:#b79a60}
+main{max-width:850px;margin:22px auto;padding:0 13px}.panel{background:#19160f;border:1px solid #75592c;border-radius:13px;padding:18px;margin:15px 0}
+h2{text-align:center;font-size:15px;letter-spacing:3px;color:#e7c779}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stage{padding:12px 5px;border:1px solid #594526;border-radius:8px;text-align:center;font-size:12px;line-height:1.7;color:#c7b17e}.stage b{display:block}.active{background:#6d5126;color:white}.done{border-color:#d4b568}
+#status,#message{text-align:center;line-height:1.7}canvas{display:block;width:100%;height:360px;background:#100e0a;border:1px solid #98763c;border-radius:9px}
+button{padding:13px 18px;margin:5px;border:1px solid #e3c477;border-radius:7px;background:linear-gradient(135deg,#f0d58e,#a77a31);font-weight:bold;cursor:pointer;color:#171006}
+button:disabled{opacity:.4}.secondary{background:#17140e;color:#e8ca83}.center{text-align:center}
+input{display:block;width:100%;padding:13px;margin:12px 0;background:#080808;border:1px solid #896b36;border-radius:7px;color:#f4dc9b;font-size:16px}
+.hidden{display:none}.note{text-align:center;color:#c4ad7b;font-size:13px}
+@media(max-width:560px){.stages{grid-template-columns:repeat(2,1fr)}h1{font-size:29px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">ДЕРЖЛОТО</div>
-  <div class="subtitle">ДЕРЖАВНА ЛОТЕРЕЯ ПНР</div>
-</header>
-
+<header><h1>ДЕРЖЛОТО</h1><p>ДЕРЖАВНА ЛОТЕРЕЯ ПНР</p></header>
 <main>
-  <section class="panel">
-    <h2 class="heading">ЕТАПИ ГРИ</h2>
-    <div class="stages" id="stages"></div>
-    <p id="status">Очікування відкриття першого етапу адміністрацією</p>
-  </section>
-
-  <section class="panel">
-    <h2 class="heading" id="stageTitle">ДЕРЖЛОТО</h2>
-    <canvas id="game" aria-label="Ігрове поле з кулькою та золотими перешкодами"></canvas>
-    <p id="amounts">Етап ще не відкрито</p>
-    <div class="actions"><button id="play" disabled>РОЗПОЧАТИ ГРУ</button></div>
-    <div id="message">Ласкаво просимо до Держлото!</div>
-  </section>
-
-  <div class="actions">
-    <button class="secondary" id="adminOpen">ВХІД ДЛЯ АДМІНІСТРАТОРА</button>
-  </div>
-
-  <section class="panel login" id="loginPanel">
-    <h2 class="heading">АДМІНІСТРАТИВНИЙ ВХІД</h2>
-    <input id="adminPassword" type="password" placeholder="Введіть пароль адміністратора" autocomplete="current-password">
-    <div class="actions">
-      <button id="loginButton">УВІЙТИ</button>
-      <button class="secondary" id="cancelLogin">СКАСУВАТИ</button>
-    </div>
-    <p id="loginMessage" class="admin-note" role="status"></p>
-  </section>
-
-  <section class="panel admin" id="adminPanel">
-    <h2 class="heading">АДМІНІСТРАТИВНА ПАНЕЛЬ</h2>
-    <p class="admin-note" id="adminStatus">Вхід виконано.</p>
-    <div class="actions">
-      <button id="openStage">ВІДКРИТИ НАСТУПНИЙ ЕТАП</button>
-      <button class="secondary" id="logout">ВИЙТИ З АДМІН-ПАНЕЛІ</button>
-    </div>
-    <p class="admin-note">Кожен етап можна пройти лише один раз у цьому браузері.</p>
-  </section>
+<section class="panel"><h2>ЕТАПИ ГРИ</h2><div class="stages" id="stages"></div><p id="status">Очікування відкриття першого етапу</p></section>
+<section class="panel"><h2 id="stageTitle">ДЕРЖЛОТО</h2><canvas id="board"></canvas><p class="center" id="amounts">Етап ще не відкрито</p><div class="center"><button id="play" disabled>РОЗПОЧАТИ ГРУ</button></div><p id="message">Ласкаво просимо до Держлото!</p></section>
+<div class="center"><button class="secondary" id="showLogin" type="button">ВХІД ДЛЯ АДМІНІСТРАТОРА</button></div>
+<section class="panel hidden" id="loginPanel">
+<h2>ВХІД АДМІНІСТРАТОРА</h2>
+<form id="loginForm">
+<input id="password" type="password" placeholder="Пароль адміністратора" autocomplete="off">
+<div class="center"><button type="submit">УВІЙТИ</button><button type="button" class="secondary" id="cancel">СКАСУВАТИ</button></div>
+</form><p class="note" id="loginMessage"></p>
+</section>
+<section class="panel hidden" id="adminPanel">
+<h2>АДМІНІСТРАТИВНА ПАНЕЛЬ</h2><p class="note" id="adminStatus">Вхід успішний</p>
+<div class="center">
+<button id="nextStage">ВІДКРИТИ НАСТУПНИЙ ЕТАП</button>
+<button class="secondary" id="restartStage">ПОВТОРНО ВІДКРИТИ ПОТОЧНИЙ ЕТАП</button>
+<button class="secondary" id="resetAll">СКАСУВАТИ ВСІ ЕТАПИ</button>
+<button class="secondary" id="logout">ВИЙТИ</button>
+</div>
+<p class="note">Керування доступне лише адміністратору. Усі результати демонстраційні та не мають грошової вартості.</p>
+</section>
 </main>
-
-<footer>ДЕРЖЛОТО · ПНР · ДЕМОНСТРАЦІЙНА ГРА<br><br>ВИГРАШІ Є ВІРТУАЛЬНИМИ ТА НЕ МАЮТЬ ГРОШОВОЇ ВАРТОСТІ</footer>
-
 <script>
-(() => {
-  "use strict";
-  const stagePrizes = [
-    [1, 2, 3, 4, 5],
-    [5, 6, 7, 8, 9, 10],
-    [10, 11, 12, 13, 14, 15],
-    [16, 17, 18, 19, 20]
-  ];
-  const stageNames = ["I", "II", "III", "IV — ФІНАЛ"];
-  const STORAGE_KEY = "derzhloto_demo_v1";
-  const $ = id => document.getElementById(id);
-  const canvas = $("game");
-  const ctx = canvas.getContext("2d");
-
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
-  let activeStage = Number.isInteger(saved.activeStage) ? saved.activeStage : -1;
-  let completed = Array.isArray(saved.completed) ? saved.completed.filter(n => Number.isInteger(n) && n >= 0 && n < 4) : [];
-  let isPlaying = false;
-  let isAdmin = false;
-
-  function persist() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({activeStage, completed}));
-  }
-
-  function render() {
-    $("stages").innerHTML = "";
-    stagePrizes.forEach((prizes, index) => {
-      const card = document.createElement("div");
-      card.className = "stage" + (completed.includes(index) ? " done" : activeStage === index ? " active" : "");
-      const title = document.createElement("strong");
-      title.textContent = "ЕТАП " + stageNames[index];
-      const amounts = document.createElement("span");
-      amounts.textContent = prizes.map(n => n + " EUR").join(" · ");
-      card.append(title, amounts);
-      $("stages").appendChild(card);
-    });
-
-    $("status").textContent = activeStage < 0
-      ? "Очікування відкриття першого етапу адміністрацією"
-      : "Відкритий етап: " + stageNames[activeStage];
-    $("stageTitle").textContent = activeStage < 0 ? "ДЕРЖЛОТО" : "ЕТАП " + stageNames[activeStage];
-    $("amounts").textContent = activeStage < 0
-      ? "Етап ще не відкрито"
-      : "МОЖЛИВІ ВІРТУАЛЬНІ ВИГРАШІ: " + stagePrizes[activeStage].join(" · ") + " EUR";
-    $("play").disabled = activeStage < 0 || completed.includes(activeStage) || isPlaying;
-    $("openStage").disabled = completed.length >= 4 || activeStage >= 0 && !completed.includes(activeStage);
-    draw();
-  }
-
-  function draw(ball) {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    ctx.clearRect(0, 0, w, h);
-    const gradient = ctx.createRadialGradient(w/2,h*.45,10,w/2,h*.45,w*.7);
-    gradient.addColorStop(0, "#302719");
-    gradient.addColorStop(1, "#100e0b");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, w, h);
-
-    for (let r = 0; r < 9; r++) {
-      const count = r + 3;
-      for (let j = 0; j < count; j++) {
-        const x = w/2 + (j-(count-1)/2) * (w/12);
-        const y = 28 + r * ((h-75)/10);
-        ctx.beginPath();
-        ctx.arc(x, y, 3.1, 0, Math.PI*2);
-        ctx.fillStyle = "#e5c477";
-        ctx.fill();
-      }
-    }
-    const prizes = activeStage >= 0 ? stagePrizes[activeStage] : stagePrizes[0];
-    const slotW = w / prizes.length;
-    prizes.forEach((value, i) => {
-      ctx.fillStyle = "#b18a43";
-      ctx.fillRect(i*slotW+2, h-29, slotW-4, 24);
-      ctx.fillStyle = "#171108";
-      ctx.font = "bold 12px Arial";
-      ctx.textAlign = "center";
-      ctx.fillText(value + " €", i*slotW+slotW/2, h-12);
-    });
-    if (ball) {
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, 8, 0, Math.PI*2);
-      ctx.fillStyle = "#ffe39a";
-      ctx.shadowColor = "#e8bd62";
-      ctx.shadowBlur = 17;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-  }
-
-  function play() {
-    if (isPlaying || activeStage < 0 || completed.includes(activeStage)) return;
-    isPlaying = true;
-    $("play").disabled = true;
-    $("message").textContent = "Гра триває…";
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    let x = w/2, y = 12, row = 0;
-    function animate() {
-      y += 7;
-      if (row < 12 && y > 30 + row * ((h-90)/13)) {
-        x += (Math.random() < .5 ? -1 : 1) * (w/13) * (.35 + Math.random()*.35);
-        row++;
-      }
-      x = Math.max(10, Math.min(w-10, x));
-      draw({x,y});
-      if (y < h-43) requestAnimationFrame(animate);
-      else finish(x,w);
-    }
-    requestAnimationFrame(animate);
-  }
-
-  function finish(x,w) {
-    const prizes = stagePrizes[activeStage];
-    const index = Math.min(prizes.length-1, Math.max(0, Math.floor(x/w*prizes.length)));
-    const prize = prizes[index];
-    completed.push(activeStage);
-    persist();
-    isPlaying = false;
-    $("message").innerHTML = "<strong>Вітаємо, ви отримали " + prize +
-      " EUR.</strong><br>Зустрінемось у наступному етапі!";
-    render();
-  }
-
-  function openLogin() {
-    $("loginPanel").style.display = "block";
-    $("adminPassword").value = "";
-    $("loginMessage").textContent = "";
-    $("adminPassword").focus();
-  }
-
-  function checkLogin() {
-    if ($("adminPassword").value === "admin2000") {
-      isAdmin = true;
-      $("loginPanel").style.display = "none";
-      $("adminPanel").style.display = "block";
-      $("adminStatus").textContent = "ВХІД УСПІШНИЙ. ДОСТУП ДО КЕРУВАННЯ НАДАНО.";
-      render();
-    } else {
-      $("loginMessage").textContent = "Неправильний пароль. Спробуйте ще раз.";
-      $("adminPassword").value = "";
-      $("adminPassword").focus();
-    }
-  }
-
-  function activateNextStage() {
-    if (!isAdmin || completed.length >= 4) return;
-    const next = completed.length;
-    if (activeStage >= 0 && !completed.includes(activeStage)) {
-      $("adminStatus").textContent = "Спочатку має бути завершений поточний етап.";
-      return;
-    }
-    activeStage = next;
-    persist();
-    $("message").textContent = "Етап " + stageNames[activeStage] + " відкрито адміністрацією.";
-    $("adminStatus").textContent = "Відкрито етап " + stageNames[activeStage] + ".";
-    render();
-  }
-
-  $("play").addEventListener("click", play);
-  $("adminOpen").addEventListener("click", openLogin);
-  $("loginButton").addEventListener("click", checkLogin);
-  $("adminPassword").addEventListener("keydown", e => { if (e.key === "Enter") checkLogin(); });
-  $("cancelLogin").addEventListener("click", () => { $("loginPanel").style.display = "none"; });
-  $("openStage").addEventListener("click", activateNextStage);
-  $("logout").addEventListener("click", () => {
-    isAdmin = false;
-    $("adminPanel").style.display = "none";
-  });
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width*dpr);
-    canvas.height = Math.round(rect.height*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    draw();
-  }
-  window.addEventListener("resize", resize);
-  render();
-  resize();
+(function(){
+const prizes=[[1,2,3,4,5],[5,6,7,8,9,10],[10,11,12,13,14,15],[16,17,18,19,20]];
+const labels=['I','II','III','IV — ФІНАЛ'];
+const $=id=>document.getElementById(id);
+let state={active:-1,done:[]};
+try{const old=JSON.parse(localStorage.getItem('dl_fix_v2')||'null');if(old){state.active=Number.isInteger(old.active)?old.active:-1;state.done=Array.isArray(old.done)?old.done:[]}}catch(e){}
+let admin=false,busy=false;
+const canvas=$('board'),ctx=canvas.getContext('2d');
+function save(){try{localStorage.setItem('dl_fix_v2',JSON.stringify(state))}catch(e){}}
+function render(){
+ $('stages').innerHTML='';
+ prizes.forEach((arr,i)=>{const d=document.createElement('div');d.className='stage '+(state.done.includes(i)?'done':state.active===i?'active':'');d.innerHTML='<b>ЕТАП '+labels[i]+'</b>'+arr.join(' · ')+' EUR';$('stages').appendChild(d)});
+ $('status').textContent=state.active<0?'Очікування відкриття етапу адміністрацією':'Активний етап: '+labels[state.active];
+ $('stageTitle').textContent=state.active<0?'ДЕРЖЛОТО':'ЕТАП '+labels[state.active];
+ $('amounts').textContent=state.active<0?'Етап ще не відкрито':'ВІРТУАЛЬНІ ВИГРАШІ: '+prizes[state.active].join(' · ')+' EUR';
+ $('play').disabled=state.active<0||state.done.includes(state.active)||busy;
+ $('nextStage').disabled=!admin||state.done.length>=4||(state.active>=0&&!state.done.includes(state.active));
+ $('restartStage').disabled=!admin||state.active<0;
+ $('resetAll').disabled=!admin;
+ draw();
+}
+function draw(ball){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#100e0a';ctx.fillRect(0,0,w,h);
+ for(let r=0;r<9;r++){let count=r+3;for(let j=0;j<count;j++){let x=w/2+(j-(count-1)/2)*(w/12),y=25+r*32;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#dfbd70';ctx.fill()}}
+ const a=prizes[state.active<0?0:state.active],sw=w/a.length;
+ a.forEach((v,i)=>{ctx.fillStyle='#a7803b';ctx.fillRect(i*sw+2,h-29,sw-4,24);ctx.fillStyle='#171006';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(v+' €',i*sw+sw/2,h-12)});
+ if(ball){ctx.beginPath();ctx.arc(ball.x,ball.y,8,0,Math.PI*2);ctx.fillStyle='#ffe39a';ctx.shadowColor='#e8bd62';ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0}
+}
+function finish(x,w){const a=prizes[state.active],idx=Math.min(a.length-1,Math.max(0,Math.floor(x/w*a.length))),win=a[idx];state.done.push(state.active);save();busy=false;$('message').innerHTML='<b>Вітаємо, ви отримали '+win+' EUR.</b><br>Зустрінемось у наступному етапі!';render()}
+function play(){if(busy||state.active<0||state.done.includes(state.active))return;busy=true;$('play').disabled=true;$('message').textContent='Гра триває…';let x=canvas.clientWidth/2,y=10,row=0,w=canvas.clientWidth,h=canvas.clientHeight;function step(){y+=7;if(row<12&&y>28+row*25){x+=(Math.random()<.5?-1:1)*w/15;row++}x=Math.max(10,Math.min(w-10,x));draw({x,y});if(y<h-42)requestAnimationFrame(step);else finish(x,w)}requestAnimationFrame(step)}
+$('showLogin').addEventListener('click',()=>{$('loginPanel').classList.remove('hidden');$('loginMessage').textContent='';$('password').value='';$('password').focus()});
+$('cancel').addEventListener('click',()=>$('loginPanel').classList.add('hidden'));
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('password').value==='admin2000'){admin=true;$('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('adminStatus').textContent='Вхід успішний. Адміністратор авторизований.';render()}else{$('loginMessage').textContent='Неправильний пароль. Спробуйте ще раз.';$('password').value='';$('password').focus()}});
+$('nextStage').addEventListener('click',()=>{if(!admin||state.done.length>=4)return;if(state.active>=0&&!state.done.includes(state.active))return;state.active=state.done.length;save();$('message').textContent='Етап '+labels[state.active]+' відкрито адміністрацією.';render()});
+$('restartStage').addEventListener('click',()=>{
+ if(!admin||state.active<0)return;
+ state.done=state.done.filter(i=>i!==state.active);
+ busy=false;
+ save();
+ $('message').textContent='Етап '+labels[state.active]+' знову відкрито адміністрацією.';
+ render();
+});
+$('resetAll').addEventListener('click',()=>{
+ if(!admin)return;
+ if(!confirm('Скасувати всі етапи та почати спочатку?'))return;
+ state={active:-1,done:[]};
+ busy=false;
+ save();
+ $('message').textContent='Усі етапи скасовано. Адміністратор може відкрити перший етап.';
+ render();
+});
+$('logout').addEventListener('click',()=>{admin=false;$('adminPanel').classList.add('hidden')});
+$('play').addEventListener('click',play);
+function resize(){let r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
+window.addEventListener('resize',resize);render();resize();
 })();
 </script>
 </body>
